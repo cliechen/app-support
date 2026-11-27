@@ -47,8 +47,9 @@
 | 16:48 | `52fb310` | **第三方共享段落对齐 Cash App 载荷** |
 | 20:35 | `0d443ea` | **中立化主标题，兼容 PopCritters 与 TabCaddy 审核** |
 | 22:08 | `25c7cee` | **全面完善：Dark Mode、双向导航、App 深层锚点、超链接激活、Favicon 与元数据** |
+| 2026-11-27 12:31 | `9659b7a` | **语义化地标、Open Graph、Canonical、平滑锚点与打印样式完善** |
 
-加粗四条为本轮（页面复查、双 App 提审合规与体验完善）产生的提交。
+加粗五条为页面复查、双 App 提审合规与体验完善产生的提交。
 
 ---
 
@@ -99,6 +100,13 @@
 - **适配原生深色模式（Dark Mode）**：增加 `@media (prefers-color-scheme: dark)`，在 iOS / macOS 深色模式下自动适配系统原生深灰色调（背景 `#000000`，卡片 `#1c1c1e`，字体 `#f5f5f7`），提升审核员与用户的视觉质感。
 - **App 专属深层锚点**：在隐私页为 PopCritters 和 TabCaddy 分别增加 `#popcritters`、`#tabcaddy`、`#popcritters-storage`、`#tabcaddy-storage`、`#popcritters-ads`、`#tabcaddy-ads` 锚点，支持外部直达具体 App 条款。
 - **Favicon 与元数据规范**：添加轻量 SVG Data URI 图标（📱 / 🛡️）、`<meta name="description">` 以及 `<meta name="format-detection" content="telephone=no">`（防止 iOS Safari 误将金额或分摊数字高亮为电话号码）。
+
+### 3.8 语义化地标、SEO 与打印样式完善（2026-11-27，`9659b7a`）
+
+- **Open Graph 与 Canonical**：两页均加入 `<link rel="canonical">`、`og:type`、`og:title`、`og:description`、`og:url`，规范分享预览与 URL 收录。
+- **语义化与无障碍**：`<nav>` 补充 `aria-label="Primary"`，主体内容与页脚分别包裹为 `<main>` 与 `<footer>`，修复 `index.html` 中 `Help & FAQ` 下卡片标题层级（`<h2>` → `<h3>`，保持原有字号）。
+- **平滑滚动与打印样式**：加入 `html { scroll-behavior: smooth; }`、`[id] { scroll-margin-top: 24px; }` 以及 `@media print`（打印/导出 PDF 时自动隐藏导航与页脚并强制白底黑字）。
+- **代码复核**：同步核对了 `PopCritters`（`RewardedAds.swift`、`SettingsView.swift`、`PrivacyInfo.xcprivacy`）与 `TabCaddy`（`SettingsSheetView.swift`、`AdPrivacyCenterView.swift`、`AdReportComposer.swift`、`PrivacyInfo.xcprivacy`）截至 2026-11-27 的最新代码，隐私清单、UMP 入口与网络行为均与线上页面完全一致。
 
 ---
 
