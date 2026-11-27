@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Official customer support and FAQs for PopCritters, TabCaddy, and other iOS apps by cliechen.">
     <meta name="format-detection" content="telephone=no">
+    <link rel="canonical" href="https://cliechen.github.io/app-support/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="App Support | PopCritters &amp; TabCaddy">
+    <meta property="og:description" content="Official customer support and FAQs for PopCritters, TabCaddy, and other iOS apps by cliechen.">
+    <meta property="og:url" content="https://cliechen.github.io/app-support/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
     <title>App Support | PopCritters &amp; TabCaddy</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        [id] { scroll-margin-top: 24px; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: #f5f5f7;
@@ -52,7 +59,7 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.08);
             border: 1px solid rgba(0,0,0,0.04);
         }
-        .app-card h2 {
+        .app-card h2, .app-card h3 {
             font-size: 1.3em;
             font-weight: 600;
             margin-bottom: 6px;
@@ -84,7 +91,7 @@
 
         @media (prefers-color-scheme: dark) {
             body { background: #000000; color: #f5f5f7; }
-            h1, .section-title, .app-card h2, .contact h3 { color: #f5f5f7; }
+            h1, .section-title, .app-card h2, .app-card h3, .contact h3 { color: #f5f5f7; }
             .subtitle, .app-card p, .footer { color: #98989d; }
             .app-card, .contact {
                 background: #1c1c1e;
@@ -95,15 +102,21 @@
             .nav .sep { color: #636366; }
             .nav a, .app-card a, .contact a, .footer a { color: #2997ff; }
         }
+        @media print {
+            body { background: #fff; color: #000; padding: 0; }
+            .nav, .footer { display: none; }
+            .app-card, .contact { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+        }
     </style>
 </head>
 <body>
     <div class="container" id="top">
-        <nav class="nav">
+        <nav class="nav" aria-label="Primary">
             <span class="active">App Support</span>
             <span class="sep">/</span>
             <a href="privacy">Privacy Policy</a>
         </nav>
+        <main>
         <h1>App Support</h1>
         <p class="subtitle">Get help with our iOS apps</p>
 
@@ -167,7 +180,7 @@
         <div class="app-list">
 
             <div class="app-card" id="popcritters-faq">
-                <h2>❓ PopCritters FAQ / 常见问题</h2>
+                <h3>❓ PopCritters FAQ / 常见问题</h3>
                 <p><strong>Reward not received after watching ad?</strong> Rewards are usually credited right after you close the ad page. If not, the pending reward will be credited on the next launch.<br><br><strong>广告看完没到账？</strong> 奖励通常在关闭广告页面后立即入账。若未到账，请重新进入游戏，进度会在下次启动时自动补记。</p>
                 <p><strong>Ad failed to load?</strong> Make sure your device is connected to the internet. Core gameplay works offline; only loading rewarded video ads requires network.<br><br><strong>广告加载失败？</strong> 确保设备已联网。核心玩法不需要联网，仅加载激励视频广告需要网络。</p>
                 <p><strong>How do I change my ad privacy choice?</strong> Open Settings → Privacy &amp; Ads → Ad Privacy Choices (shown where your region requires a consent choice) to review or change Google's UMP consent form. Where consent is required and not yet given, no ad is requested.<br><br><strong>如何更改广告隐私选择？</strong> 打开 Settings → Privacy &amp; Ads → Ad Privacy Choices（仅在需要同意选择的地区显示），即可查看或更改 Google UMP 同意表单；在需要同意但尚未同意时，不会请求广告。</p>
@@ -176,7 +189,7 @@
             </div>
 
             <div class="app-card" id="tabcaddy-faq">
-                <h2>❓ TabCaddy FAQ / 常见问题</h2>
+                <h3>❓ TabCaddy FAQ / 常见问题</h3>
                 <p><strong>Does TabCaddy work offline?</strong> Yes — bill splitting, receipt rendering, and all data entry work fully offline. Only ads, the Venmo username check, and opening a payment link need network access.<br><br><strong>TabCaddy 能离线使用吗？</strong> 能——账单分摊、小票渲染和所有数据输入都能完全离线工作。只有广告、Venmo 用户名校验以及打开支付链接需要联网。</p>
                 <p><strong>What if Venmo isn’t installed on my device?</strong> You can still use TabCaddy fully. The Venmo link is optional; tap it to open a pre-filled payment message, or copy the settlement text to share any other way.<br><br><strong>如果设备上没装 Venmo 怎么办？</strong> 依然可以完整使用 TabCaddy。Venmo 链接是可选的；点击它可以打开预填好的付款信息，也可以复制结算文本用任意方式分享。</p>
                 <p><strong>How do I clear old check history?</strong> Delete checks one by one in the history list, or tap the trash button at the top right of the Past Checks screen and confirm “Clear All Past Checks” to remove every saved check at once.<br><br><strong>如何清除历史账单？</strong> 可以在历史列表中逐条删除；也可以点击 Past Checks 页右上角的垃圾桶按钮，确认“Clear All Past Checks”一次性清空全部记录。</p>
@@ -193,10 +206,11 @@
             <p style="margin-top:8px;color:#6e6e73;font-size:0.9em;">We typically respond within 24–48 hours.</p>
         </div>
 
-        <div class="footer">
+        </main>
+        <footer class="footer">
             <p><a href="privacy">Privacy Policy</a> · <a href="#top">Back to top</a></p>
             <p style="margin-top:8px;">Last updated: November 17, 2026 · &copy; 2026 cliechen. All rights reserved.</p>
-        </div>
+        </footer>
     </div>
 </body>
 </html>
